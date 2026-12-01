@@ -47,9 +47,9 @@ jobs:
 
       - name: Verify JIS device identity and UF2 output
         run: |
-          test -s app/build/zephyr/zmk.uf2
-          grep -q '^CONFIG_USB_DEVICE_VID=0x3434$' app/build/zephyr/.config
-          grep -q '^CONFIG_USB_DEVICE_PID=0x0713$' app/build/zephyr/.config
+          test -s build/zephyr/zmk.uf2
+          grep -q '^CONFIG_USB_DEVICE_VID=0x3434$' build/zephyr/.config
+          grep -q '^CONFIG_USB_DEVICE_PID=0x0713$' build/zephyr/.config
           echo "Verified VID 0x3434 / PID 0x0713 and non-empty UF2."
 
       - name: Upload firmware and build diagnostics
@@ -57,9 +57,9 @@ jobs:
         with:
           name: B1-Pro-JIS-150ms-${{ github.sha }}
           path: |
-            app/build/zephyr/zmk.uf2
-            app/build/zephyr/zmk.hex
-            app/build/zephyr/zephyr.dts
-            app/build/zephyr/.config
+            build/zephyr/zmk.uf2
+            build/zephyr/zmk.hex
+            build/zephyr/zephyr.dts
+            build/zephyr/.config
           if-no-files-found: error
           retention-days: 14
