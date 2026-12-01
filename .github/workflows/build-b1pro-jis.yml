@@ -1,0 +1,65 @@
+name: Build Keychron B1 Pro JIS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - keychron_bpro
+    paths:
+      - "app/boards/shields/keychron/b1/jis/**"
+      - ".github/workflows/build-b1pro-jis.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b1pro-jis-firmware
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container:
+      image: docker.io/zmkfirmware/zmk-build-arm:3.2
+
+    steps:
+      - name: Check out Keychron ZMK source
+        uses: actions/checkout@v4
+
+      - name: Initialize west workspace
+        run: west init -l app
+
+      - name: Download Zephyr and ZMK dependencies
+        run: west update
+
+      - name: Apply Keychron B Pro wireless compatibility patch
+        run: |
+          git -C zephyr config user.name "github-actions[bot]"
+          git -C zephyr config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C zephyr am ../0001-esb-nrf-fix.patch
+
+      - name: Export Zephyr CMake package
+        run: west zephyr-export
+
+      - name: Build B1 Pro JIS firmware
+        run: west build -s app -p -b keychron -- -DSHIELD=keychron_b1_jis
+
+      - name: Verify JIS device identity and UF2 output
+        run: |
+          test -s app/build/zephyr/zmk.uf2
+          grep -q '^CONFIG_USB_DEVICE_VID=0x3434$' app/build/zephyr/.config
+          grep -q '^CONFIG_USB_DEVICE_PID=0x0713$' app/build/zephyr/.config
+          echo "Verified VID 0x3434 / PID 0x0713 and non-empty UF2."
+
+      - name: Upload firmware and build diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: B1-Pro-JIS-150ms-${{ github.sha }}
+          path: |
+            app/build/zephyr/zmk.uf2
+            app/build/zephyr/zmk.hex
+            app/build/zephyr/zephyr.dts
+            app/build/zephyr/.config
+          if-no-files-found: error
+          retention-days: 14
