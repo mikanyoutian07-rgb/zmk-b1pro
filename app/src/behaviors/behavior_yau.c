@@ -59,11 +59,11 @@ static uint32_t ascii_keycode(char c) {
     case '6': return N6; case '7': return N7; case '8': return N8;
     case '9': return N9;
     case ',': return COMMA; case '.': return DOT; case '-': return MINUS;
-    case '/': return FSLH; case '[': return LBKT; case ']': return RBKT;
-    case '{': return LS(LBKT); case '}': return LS(RBKT);
+    case '/': return FSLH; case '[': return RBKT; case ']': return NUHS;
+    case '{': return LS(RBKT); case '}': return LS(NUHS);
     case '(': return LS(N9); case ')': return LS(N0);
     case '!': return LS(N1); case '?': return LS(FSLH);
-    case '%': return LS(N5); case '~': return LS(MINUS);
+    case '%': return LS(N5); case '~': return LS(EQUAL);
     default: return 0;
     }
 }
@@ -156,11 +156,11 @@ static void emit_standalone(uint32_t position, uint32_t code) {
     case 39: queue_text(position, "nn"); break;
     case 40: queue_key(position, COMMA); break;
     case 41: queue_key(position, DOT); break;
-    case 42: queue_key(position, INT3); break;
-    case 43: queue_key(position, LBKT); break;
-    case 44: queue_key(position, RBKT); break;
+    case 42: queue_key(position, INT1); break;
+    case 43: queue_key(position, RBKT); break;
+    case 44: queue_key(position, NUHS); break;
     case 45: queue_key(position, MINUS); break;
-    case 46: queue_key(position, LS(MINUS)); break;
+    case 46: queue_key(position, LS(EQUAL)); break;
     case 50: queue_key(position, SPACE); break;
     case 51: queue_key(position, BSPC); break;
     case 52: queue_key(position, RET); break;
