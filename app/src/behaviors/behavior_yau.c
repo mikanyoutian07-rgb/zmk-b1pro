@@ -262,6 +262,11 @@ static int on_yau_pressed(struct zmk_behavior_binding *binding,
         return 0;
     }
 
+    if (code == 51 && pending_row >= 0) {
+        pending_row = -1;
+        return 0;
+    }
+
     if (pending_row >= 0) {
         int old_row = pending_row;
         pending_row = -1;
@@ -270,11 +275,6 @@ static int on_yau_pressed(struct zmk_behavior_binding *binding,
             return 0;
         }
         emit_row_column(event.position, old_row, 0);
-    }
-
-    if (code == 51 && pending_row >= 0) {
-        pending_row = -1;
-        return 0;
     }
     emit_standalone(event.position, code);
     return 0;

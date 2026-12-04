@@ -115,6 +115,15 @@
         tapping-term-ms = <150>;
         bindings = <&kp>, <&mo>;
     };
+
+    space_layer_yau: space_layer_yau {
+        compatible = "zmk,behavior-hold-tap";
+        label = "SPACE_LAYER_YAU";
+        #binding-cells = <2>;
+        flavor = "tap-preferred";
+        tapping-term-ms = <150>;
+        bindings = <&yau>, <&mo>;
+    };
    
 
     combos1 {
@@ -354,7 +363,7 @@
                 &yau YAU_TAB &yau YAU_LONG          &yau YAU_SMALL_YA       &yau YAU_V_U                         &yau YAU_SMALL_YU        &yau YAU_SMALL_YO  &yau YAU_ROW_B  &yau YAU_ROW_Z  &yau YAU_ROW_K       &yau YAU_ROW_R &yau YAU_ROW_W &yau YAU_PERIOD    &yau YAU_OPEN_BRACKET
                 &kp CLCK     &yau YAU_V_A            &yau YAU_V_I            &yau YAU_V_E                         &yau YAU_V_O             &yau YAU_SOKUON     &yau YAU_ROW_G  &yau YAU_ROW_S  &yau YAU_ROW_T       &yau YAU_ROW_N &yau YAU_N     &yau YAU_COMMA     &yau YAU_CLOSE_BRACKET &yau YAU_RET
                 &kp LSHFT                           &yau YAU_SMALL_A         &yau YAU_SMALL_I                     &yau YAU_SMALL_U         &yau YAU_SMALL_E    &yau YAU_SMALL_O &yau YAU_ROW_D  &yau YAU_ROW_H  &yau YAU_ROW_M       &yau YAU_ROW_M &yau YAU_ROW_Y &yau YAU_ROW_P      &yau YAU_MIDDLE_DOT &kp RSHFT
-                &kp LCTRL    &kp LGUI                &kp LALT                 &yau YAU_MODE_EXIT                    &yau YAU_SPACE                                               &kp INT2                       &kp RALT            &mo 7        &kp LEFT    &kp UP      &kp DOWN     &kp RIGHT
+                &kp LCTRL    &kp LGUI                &kp LALT                 &yau YAU_MODE_EXIT                    &space_layer_yau 7 YAU_SPACE                                               &kp INT2                       &kp RALT            &mo 7        &kp LEFT    &kp UP      &kp DOWN     &kp RIGHT
                 &mo 2        &out OUT_BLE            &out OUT_24G              &out OUT_CHG                         &out OUT_CHGD
             >;
         };
