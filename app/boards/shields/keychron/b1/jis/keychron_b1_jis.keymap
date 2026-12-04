@@ -10,6 +10,61 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
 
+/* Yau layout behavior parameters */
+#define YAU_V_A 1
+#define YAU_V_I 2
+#define YAU_V_U 3
+#define YAU_V_E 4
+#define YAU_V_O 5
+#define YAU_ROW_K 10
+#define YAU_ROW_S 11
+#define YAU_ROW_T 12
+#define YAU_ROW_N 13
+#define YAU_ROW_H 14
+#define YAU_ROW_M 15
+#define YAU_ROW_Y 16
+#define YAU_ROW_R 17
+#define YAU_ROW_W 18
+#define YAU_ROW_G 19
+#define YAU_ROW_Z 20
+#define YAU_ROW_D 21
+#define YAU_ROW_B 22
+#define YAU_ROW_P 23
+#define YAU_SMALL_A 30
+#define YAU_SMALL_I 31
+#define YAU_SMALL_U 32
+#define YAU_SMALL_E 33
+#define YAU_SMALL_O 34
+#define YAU_SMALL_YA 35
+#define YAU_SMALL_YU 36
+#define YAU_SMALL_YO 37
+#define YAU_SOKUON 38
+#define YAU_N 39
+#define YAU_COMMA 40
+#define YAU_PERIOD 41
+#define YAU_MIDDLE_DOT 42
+#define YAU_OPEN_BRACKET 43
+#define YAU_CLOSE_BRACKET 44
+#define YAU_LONG 45
+#define YAU_WAVE 46
+#define YAU_SPACE 50
+#define YAU_BSPC 51
+#define YAU_RET 52
+#define YAU_TAB 53
+#define YAU_ESC 54
+#define YAU_DIGIT_0 60
+#define YAU_DIGIT_1 61
+#define YAU_DIGIT_2 62
+#define YAU_DIGIT_3 63
+#define YAU_DIGIT_4 64
+#define YAU_DIGIT_5 65
+#define YAU_DIGIT_6 66
+#define YAU_DIGIT_7 67
+#define YAU_DIGIT_8 68
+#define YAU_DIGIT_9 69
+#define YAU_MODE_ENTER 80
+#define YAU_MODE_EXIT 81
+
 / {
     ZMK_MACRO(recover, bindings = <&out OUT_RECOVER>;)
     ZMK_MACRO(change, bindings = <&out OUT_FN>;)
@@ -199,6 +254,13 @@
         #binding-cells =<1>;
     };
 
+
+    yau: yau {
+        compatible = "zmk,behavior-yau";
+        label = "YAU";
+        #binding-cells = <1>;
+    };
+
 	keymap {
     	compatible = "zmk,keymap";
             //mac
@@ -210,7 +272,7 @@
         &kp TAB     &kp Q                   &kp W                   &kp E                               &kp R                   &kp T               &kp Y           &kp U           &kp I               &kp O       &kp P       &kp LBKT            &kp RBKT            
         &kp CLCK    &kp A                   &kp S                   &kp D                               &kp F                   &kp G               &kp H           &kp J           &kp K               &kp L       &kp SEMI    &kp SQT             &kp NUHS            &kp RET 
         &kp LSHFT                           &kp Z                   &kp X                               &kp C                   &kp V               &kp B           &kp N           &kp M               &kp COMMA   &kp DOT     &kp FSLH            &kp INT1            &kp RSHFT 
-        &kp LCTRL   &uc LALT                &uc LCMD                &kp LANG2       &space_layer 1 SPACE                                                       &kp LANG1                       &uc RCMD            &mo 1       &kp LEFT    &kp UP              &kp DOWN            &kp RIGHT   
+        &kp LCTRL   &uc LALT                &uc LCMD                &kp LANG2       &space_layer 1 SPACE                                                       &yau YAU_MODE_ENTER                       &uc RCMD            &mo 1       &kp LEFT    &kp UP              &kp DOWN            &kp RIGHT   
         &mo 2       &out OUT_BLE            &out OUT_24G            &out OUT_CHG                        &out OUT_CHGD 
             >;
         };
@@ -235,7 +297,7 @@
         &kp TAB 	&kp Q 	               &kp W                    &kp E 	                            &kp R 	                &kp T               &kp Y 	        &kp U 	        &kp I 	            &kp O 	     &kp P 		&kp LBKT 	         &kp RBKT 	         
         &kp CLCK 	&kp A 	               &kp S 	                &kp D 	                            &kp F 	                &kp G 	            &kp H 	        &kp J 	        &kp K 	            &kp L 	     &kp SEMI 	&kp SQT              &kp NUHS            &kp RET
         &kp LSHFT                          &kp Z 	                &kp X 	                            &kp C 	                &kp V 	            &kp B 	        &kp N 	        &kp M 	            &kp COMMA    &kp DOT    &kp FSLH             &kp INT1            &kp RSHFT
-        &kp LCTRL 	&kp LGUI               &kp LALT                 &kp INT5             &kp SPACE              		                                            &kp INT4                       &kp RALT 	        &mo 3 		  &kp LEFT 	 &kp UP      &kp DOWN 	&kp RIGHT 	
+        &kp LCTRL 	&kp LGUI               &kp LALT                 &kp INT5             &kp SPACE              		                                            &yau YAU_MODE_ENTER                       &kp RALT 	        &mo 3 		  &kp LEFT 	 &kp UP      &kp DOWN 	&kp RIGHT 	
         //
         &none       &out OUT_BLE           &out OUT_24G             &out OUT_CHG                        &out OUT_CHGD 
             >;
@@ -258,6 +320,57 @@
 
     	
     
+
+        // Reserved layers 4 and 5: kept inactive to preserve existing combo layer numbers.
+        layer_four {
+            bindings = <
+                &none &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none
+            >;
+        };
+
+        layer_five {
+            bindings = <
+                &none &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none
+            >;
+        };
+
+        // Yau row-column input layer (layer 6)
+        yau_layer {
+            bindings = <
+                &kp ESC     &kp F1                  &kp F2                  &kp F3                              &kp F4                  &kp F5              &kp F6          &kp F7          &kp F8              &kp F9      &kp F10     &kp F11             &kp F12             &kp DEL
+                &kp GRAVE   &yau YAU_DIGIT_1         &yau YAU_DIGIT_2        &yau YAU_DIGIT_3                    &yau YAU_DIGIT_4         &yau YAU_DIGIT_5     &yau YAU_DIGIT_6 &yau YAU_DIGIT_7 &yau YAU_DIGIT_8     &yau YAU_DIGIT_9 &yau YAU_DIGIT_0 &yau YAU_WAVE       &kp EQUAL           &kp INT3            &yau YAU_BSPC
+                &yau YAU_TAB &yau YAU_LONG          &yau YAU_SMALL_YA       &yau YAU_V_U                         &yau YAU_SMALL_YU        &yau YAU_SMALL_YO  &yau YAU_ROW_B  &yau YAU_ROW_Z  &yau YAU_ROW_K       &yau YAU_ROW_R &yau YAU_ROW_W &yau YAU_PERIOD    &yau YAU_OPEN_BRACKET
+                &kp CLCK     &yau YAU_V_A            &yau YAU_V_I            &yau YAU_V_E                         &yau YAU_V_O             &yau YAU_SOKUON     &yau YAU_ROW_G  &yau YAU_ROW_S  &yau YAU_ROW_T       &yau YAU_ROW_N &yau YAU_N     &yau YAU_COMMA     &yau YAU_CLOSE_BRACKET &yau YAU_RET
+                &kp LSHFT                           &yau YAU_SMALL_A         &yau YAU_SMALL_I                     &yau YAU_SMALL_U         &yau YAU_SMALL_E    &yau YAU_SMALL_O &yau YAU_ROW_D  &yau YAU_ROW_H  &yau YAU_ROW_M       &yau YAU_ROW_M &yau YAU_ROW_Y &yau YAU_ROW_P      &yau YAU_MIDDLE_DOT &kp RSHFT
+                &kp LCTRL    &kp LGUI                &kp LALT                 &yau YAU_MODE_EXIT                    &yau YAU_SPACE                                               &kp INT2                       &kp RALT            &mo 7        &kp LEFT    &kp UP      &kp DOWN     &kp RIGHT
+                &mo 2        &out OUT_BLE            &out OUT_24G              &out OUT_CHG                         &out OUT_CHGD
+            >;
+        };
+        // Yau Fn layer (layer 7): retain the Windows Fn functions.
+        yau_fn_layer {
+            bindings = <
+                &trans  &kp C_BRIGHTNESS_DEC    &kp C_BRIGHTNESS_INC        &uc LG(TAB)                         &uc LG(E)               &kp C_AC_SEARCH     &uc LG(L)       &kp C_PREVIOUS  &kp C_PLAY_PAUSE    &kp C_NEXT  &kp C_MUTE  &kp C_VOLUME_DOWN           &kp C_VOLUME_UP      &trans
+                &trans  &bt_pair_0 0 0          &bt_pair_1 0 0              &bt_pair_2 0 0                      &bt_pair_3 0 0          &trans              &trans          &trans          &trans              &trans      &trans      &long_press_bootloader 0 0  &kp C_AL_CALC        &trans     &trans
+                &trans  &trans                  &trans                      &trans                              &trans                  &trans              &trans          &trans          &kp INS             &trans      &trans      &trans                      &trans
+                &trans  &trans                  &trans                      &trans                              &trans                  &trans              &trans          &trans          &trans              &trans      &trans      &trans                      &trans               &trans
+                &trans                          &trans                      &trans                              &trans                  &trans              &trans          &trans          &trans              &trans      &trans      &trans                      &trans               &uc LG(DOT)
+                &trans  &trans                  &trans                      &trans     &trans                                                                               &trans                              &kp RCTRL           &trans      &kp HOME    &kp PG_UP    &kp PG_DN   &kp END
+                &none   &none                   &none                       &none                               &none
+            >;
+        };
+
 	};
 };
 

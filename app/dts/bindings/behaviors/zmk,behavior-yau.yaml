@@ -1,0 +1,6 @@
+# Copyright (c) 2026 OpenAI
+# SPDX-License-Identifier: MIT
+
+description: Yau row-column input behavior for Microsoft IME
+compatible: "zmk,behavior-yau"
+include: one_param.yaml
