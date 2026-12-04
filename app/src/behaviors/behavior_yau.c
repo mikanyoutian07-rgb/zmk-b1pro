@@ -88,7 +88,7 @@ static const char *const syllables[ROW_COUNT][5] = {
     {"ma", "mi", "mu", "me", "mo"},
     {"ya", "!", "yu", "?", "yo"},
     {"ra", "ri", "ru", "re", "ro"},
-    {"wa", "wyi", "uxinn", "we", "wo"},
+    {"wa", "wyi", "uxinn", "wye", "wo"},
     {"ga", "gi", "gu", "ge", "go"},
     {"za", "ji", "zu", "ze", "zo"},
     {"da", "di", "du", "de", "do"},

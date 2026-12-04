@@ -62,7 +62,7 @@ jobs:
       - name: Upload firmware and diagnostics
         uses: actions/upload-artifact@v4
         with:
-          name: B1-Pro-JIS-150ms
+          name: B1-Pro-JIS-Yau-150ms
           path: |
             build/zephyr/zmk.uf2
             build/zephyr/zmk.hex
