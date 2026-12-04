@@ -115,7 +115,7 @@ static const char *const yoon[ROW_COUNT][3] = {
 
 static const char *const extended[ROW_COUNT][5] = {
     {"kuxa", "kuxi", "kuxu", "kuxe", "kuxo"},
-    {NULL, "sui", NULL, "she", NULL},
+    {NULL, "suxi", NULL, "she", NULL},
     {"tsa", "thi", "twu", "che", "tso"},
     {"1", "2", "3", "4", "5"},
     {"fa", "fi", "fyu", "fe", "fo"},
@@ -124,7 +124,7 @@ static const char *const extended[ROW_COUNT][5] = {
     {"6", "7", "8", "9", "0"},
     {"uxa", "uxi", "xwa", "uxe", "uxo"},
     {"guxa", "guxi", "guxu", "guxe", "guxo"},
-    {NULL, "zui", NULL, "je", NULL},
+    {NULL, "zuxi", NULL, "je", NULL},
     {"duxa", "dhi", "dwu", "dye", "duxo"},
     {"vuxa", "vuxi", "vu", "vuxe", "vuxo"},
     {"pann", "pinn", "punn", "penn", "ponn"},
