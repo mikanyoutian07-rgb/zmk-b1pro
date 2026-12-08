@@ -175,6 +175,7 @@
         label = "bt_pair3";
         #binding-cells = <2>;
         flavor = "tap-preferred";
+        tapping-term-ms = <3000>;
         bindings = <&bt_pair3>, <&bt_recon_3>;
     };
 
