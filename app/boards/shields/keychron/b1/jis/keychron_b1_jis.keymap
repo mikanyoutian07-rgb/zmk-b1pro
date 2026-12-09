@@ -266,7 +266,7 @@
                 &kp ESC &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp F12 &kp DEL
                 &kp BSPC &kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp DOT &kp EQUAL &kp INT3 &kp BSPC
                 &kp TAB &kp MINUS &kp 0x770006 &kp 0x770005 &kp 0x770007 &kp COMMA &kp LS(N1) &kp LS(SLASH) &kp DOT &kp W &kp R &kp Y &kp P
-                &mt LCTRL LANG2 &kp I &kp U &kp E &kp O &kp N &none &trans &trans &kp K &kp T &kp N &kp S &kp H &kp RET
+                &mt LCTRL LANG2 &kp I &kp U &kp E &kp O &kp N &none &trans &kp K &kp T &kp N &kp S &kp H &kp RET
                 &mt LSHFT LANG1 &kp Z &kp X &kp C &kp V &none &none &none &kp F &kp Q &kp L &kp J &mt RSHFT LANG2
                 &kp LALT &kp LGUI &lt 3 F2 &lt 2 ENTER &space_layer 7 SPACE &lt 2 BACKSPACE &lt 3 TAB &kp RGUI &kp LEFT &kp UP &kp DOWN &mt RALT RIGHT
                 &mo 2 &out OUT_BLE &out OUT_24G &out OUT_CHG &out OUT_CHGD
