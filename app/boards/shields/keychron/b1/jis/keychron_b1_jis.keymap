@@ -15,7 +15,7 @@
     ZMK_MACRO(change, bindings = <&out OUT_FN>;)
     ZMK_MACRO(fn_win, bindings = <&out OUT_FN_WIN>;)
     ZMK_MACRO(en_bootloader, bindings = <&bootloader>;)
-    ZMK_MACRO1(MA,bindings=<&MA 00>;)
+    ZMK_MACRO1(MA,bindings=<&kp 0x770000>;)
 
     long_press_recover:l1 {
         compatible = "zmk,behavior-hold-tap";
