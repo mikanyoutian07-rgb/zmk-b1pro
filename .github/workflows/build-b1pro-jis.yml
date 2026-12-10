@@ -1,5 +1,5 @@
 name: Build Keychron B1 Pro JIS
-# Dedicated build and verification for the JIS shield.
+# Dedicated build and verification for the Keychron B1 Pro JIS shield.
 
 on:
   workflow_dispatch:
