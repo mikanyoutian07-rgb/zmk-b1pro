@@ -4,11 +4,13 @@ on:
   push:
     paths:
       - ".github/workflows/build.yml"
-      - "app/**"
+      - "app/core-coverage.yml"
+      - "app/boards/**/*.zmk.yml"
   pull_request:
     paths:
       - ".github/workflows/build.yml"
-      - "app/**"
+      - "app/core-coverage.yml"
+      - "app/boards/**/*.zmk.yml"
   schedule:
     - cron: "22 4 * * *"
 
