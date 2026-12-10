@@ -22,5 +22,11 @@ jobs:
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
             pre-commit run --from-ref "${{ github.event.pull_request.base.sha }}" --to-ref "${{ github.event.pull_request.head.sha }}"
           else
-            pre-commit run --from-ref "${{ github.event.before }}" --to-ref "${{ github.sha }}"
+            BEFORE="${{ github.event.before }}"
+            if [[ "$BEFORE" =~ ^0+$ ]]; then
+              # First push to a new branch has no previous commit to diff against.
+              pre-commit run --all-files
+            else
+              pre-commit run --from-ref "$BEFORE" --to-ref "${{ github.sha }}"
+            fi
           fi
