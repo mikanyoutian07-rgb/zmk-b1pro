@@ -62,6 +62,7 @@
     // Yau row/column input behavior.
     yau: yau {
         compatible = "zmk,behavior-yau";
+        label = "YAU";
         #binding-cells = <1>;
     };
 
