@@ -6,7 +6,6 @@ on:
     branches:
       - keychron_bpro
       - yau-prototype
-      - layer6-7-user-layout
     paths:
       - "app/boards/shields/keychron/b1/jis/**"
       - "app/src/behaviors/behavior_yau.c"
