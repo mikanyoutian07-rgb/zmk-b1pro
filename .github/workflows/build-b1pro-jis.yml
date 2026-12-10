@@ -1,4 +1,5 @@
 name: Build Keychron B1 Pro JIS
+# Dedicated build and verification for the Keychron B1 Pro JIS shield.
 
 on:
   workflow_dispatch:
@@ -6,6 +7,13 @@ on:
     branches:
       - keychron_bpro
       - yau-prototype
+    paths:
+      - "app/boards/shields/keychron/b1/jis/**"
+      - "app/src/behaviors/behavior_yau.c"
+      - "app/dts/bindings/behaviors/zmk,behavior-yau.yaml"
+      - "app/CMakeLists.txt"
+      - ".github/workflows/build-b1pro-jis.yml"
+  pull_request:
     paths:
       - "app/boards/shields/keychron/b1/jis/**"
       - "app/src/behaviors/behavior_yau.c"
