@@ -282,7 +282,7 @@
             bindings = <
                 &kp ESC &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp F12 &kp DEL
                 &kp BSPC &kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp DOT &kp EQUAL &kp INT3 &kp BSPC
-                &kp TAB &kp MINUS &MA 6 &MA 5 &MA 7 &kp COMMA &kp LS(N1) &kp LS(SLASH) &kp DOT &kp W &kp R &kp Y &kp P
+                &kp TAB &kp MINUS &MA 6 &MA 5 &MA 7 &kp COMMA &kp LS(N1) &kp LS(SLASH) &yau 10 &kp W &kp R &kp Y &kp P
                 &ctrl_a LCTRL 1 &yau 2 &yau 3 &yau 4 &yau 5 &yau 39 &none &trans &yau 10 &yau 12 &yau 13 &yau 11 &yau 14 &yau 52
                 &mt LSHFT LANG1 &kp Z &kp X &kp C &kp V &none &none &none &kp F &kp Q &kp L &kp J &mt RSHFT LANG2
                 &kp LALT &kp LGUI &lt 3 F2 &lt 2 ENTER &space_layer 7 SPACE &lt 2 BACKSPACE &lt 3 TAB &kp RGUI &kp LEFT &kp UP &kp DOWN &mt RALT RIGHT

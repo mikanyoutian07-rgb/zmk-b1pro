@@ -7,6 +7,7 @@ on:
     branches:
       - keychron_bpro
       - yau-prototype
+      - test-k-row-i14
     paths:
       - "app/boards/shields/keychron/b1/jis/**"
       - "app/src/behaviors/behavior_yau.c"
@@ -65,7 +66,9 @@ jobs:
           grep -q "CONFIG_ZMK_BLE=y" build/zephyr/.config
           grep -q "CONFIG_ZMK_NRF_24G_ECB=y" build/zephyr/.config
           grep -q "CONFIG_ZMK_LAUNCHER=y" build/zephyr/.config
-          echo "Verified JIS VID/PID, BLE, proprietary 2.4GHz, Launcher, and UF2."
+          echo "USB/HID configuration diagnostics:"
+          grep -E "^CONFIG_(ZMK_USB|USB_DEVICE_STACK|USB_DEVICE_HID|USB_DEVICE_HID_INTERRUPT|USB_DEVICE_HID_REPORT_DESC_SIZE)=" build/zephyr/.config || true
+          echo "Verified JIS VID/PID, BLE, proprietary 2.4GHz, Launcher, and UF2; USB/HID symbols printed for manual verification."
 
       - name: Upload firmware and diagnostics
         uses: actions/upload-artifact@v4
