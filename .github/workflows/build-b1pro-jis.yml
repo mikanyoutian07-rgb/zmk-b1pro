@@ -8,6 +8,7 @@ on:
       - keychron_bpro
       - yau-prototype
       - test-k-row-i14
+      - test-k-row-only-direct
     paths:
       - "app/boards/shields/keychron/b1/jis/**"
       - "app/src/behaviors/behavior_yau.c"
@@ -73,7 +74,7 @@ jobs:
       - name: Upload firmware and diagnostics
         uses: actions/upload-artifact@v4
         with:
-          name: B1-Pro-JIS-Yau-150ms
+          name: B1-Pro-JIS-K-only
           path: |
             build/zephyr/zmk.uf2
             build/zephyr/zmk.hex
