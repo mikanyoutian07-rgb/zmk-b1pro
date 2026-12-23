@@ -37,6 +37,8 @@ static bool swallowed_release[256];
 
 static int yau_listener(const zmk_event_t *eh);
 
+ZMK_LISTENER(yau_listener, yau_listener);
+
 static uint32_t ascii_keycode(char c) {
     switch (c) {
     case 'a': return A; case 'b': return B; case 'c': return C;
@@ -195,5 +197,4 @@ static const struct behavior_driver_api behavior_yau_driver_api = {
 
 DT_INST_FOREACH_STATUS_OKAY(YAU_INST)
 
-ZMK_LISTENER(yau_listener, yau_listener);
 ZMK_SUBSCRIPTION(yau_listener, zmk_keycode_state_changed);
