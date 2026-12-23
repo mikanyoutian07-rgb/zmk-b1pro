@@ -613,6 +613,40 @@ void via_init(void) {
         via_ee_delete();
         eeconfig_init_via();
     }
+
+    /*
+     * One-time migration for the Layer 6 K-row diagnostic firmware.
+     * Launcher stores dynamic keymaps in settings and normally reapplies
+     * them over the compiled keymap at boot. Remove only the saved Layer 6
+     * map once so the compiled Layer 6 bindings become active.
+     *
+     * Do not change QMK_BUILDDATE or reset the VIA EEPROM: that would also
+     * clear Launcher macro data. The migration marker is stored separately,
+     * and macro data plus all other saved layers remain untouched.
+     */
+    uint8_t layer6_migration_done = 0;
+    int migration_rc = load_immediate_value("via_ee/k6_migration_done",
+                                             &layer6_migration_done,
+                                             sizeof(layer6_migration_done));
+    if (migration_rc == -ENOENT) {
+        int delete_rc = settings_delete("via_ee/keymaps/6");
+        if (delete_rc == 0 || delete_rc == -ENOENT) {
+            layer6_migration_done = 1;
+            int save_rc = settings_save_one("via_ee/k6_migration_done",
+                                            &layer6_migration_done,
+                                            sizeof(layer6_migration_done));
+            if (save_rc) {
+                LOG_ERR("Layer 6 keymap migration marker save failed: %d", save_rc);
+            } else {
+                LOG_INF("Layer 6 saved Launcher keymap cleared once; other layers and macros preserved.");
+            }
+        } else {
+            LOG_ERR("Layer 6 saved Launcher keymap could not be cleared: %d", delete_rc);
+        }
+    } else if (migration_rc != 0) {
+        LOG_ERR("Layer 6 migration marker read failed: %d", migration_rc);
+    }
+
     via_ee_read_all();
 }
 
