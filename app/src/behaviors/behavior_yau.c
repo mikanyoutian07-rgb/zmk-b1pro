@@ -120,8 +120,17 @@ static int yau_listener(const zmk_event_t *eh) {
         return ZMK_EV_EVENT_BUBBLE;
     }
 
-    /* Modified letters are ordinary commands, not vowel input. */
-    if (ev->implicit_modifiers || ev->explicit_modifiers) {
+    /*
+     * Launcher text macros send uppercase letters as separate Shift-down /
+     * Shift-up events. Keep the pending consonant through those events so a
+     * macro with content "YO" can still produce "kyo".
+     */
+    if (code == LSHFT || code == RSHFT) {
+        return ZMK_EV_EVENT_BUBBLE;
+    }
+
+    /* Shift alone is harmless for romaji; Ctrl/Alt/GUI commands flush it. */
+    if (((ev->implicit_modifiers | ev->explicit_modifiers) & (uint8_t)~0x22) != 0) {
         emit_pending_prefix(ev->timestamp);
         return ZMK_EV_EVENT_BUBBLE;
     }
