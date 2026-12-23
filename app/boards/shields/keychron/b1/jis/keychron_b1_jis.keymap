@@ -277,7 +277,7 @@
             >;
         };
 
-        // Layer 6: user-defined layout.
+        // Layer 6: K-row diagnostic; physical I key (matrix row 0, column 6) sends KC_K.
         layer_six {
             bindings = <
                 &kp ESC &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp F12 &kp DEL
