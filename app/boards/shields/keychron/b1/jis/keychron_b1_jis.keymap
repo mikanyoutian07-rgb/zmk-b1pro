@@ -66,7 +66,7 @@
         #binding-cells = <1>;
     };
 
-    // Tap sends the Yau standalone "a"; hold sends Left Ctrl.
+    // Tap sends ordinary A; hold sends Left Ctrl.
     ctrl_a: ctrl_a {
         compatible = "zmk,behavior-hold-tap";
         label = "CTRL_A";
