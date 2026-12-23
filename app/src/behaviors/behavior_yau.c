@@ -127,8 +127,8 @@ static int yau_listener(const zmk_event_t *eh) {
      * Shift-up events. Keep the pending consonant through those events so a
      * macro with content "YO" can still produce "kyo".
      */
-    if (code == HID_USAGE_KEY_KEYBOARD_LEFT_SHIFT ||
-        code == HID_USAGE_KEY_KEYBOARD_RIGHT_SHIFT) {
+    if (code == HID_USAGE_KEY_KEYBOARD_LEFTSHIFT ||
+        code == HID_USAGE_KEY_KEYBOARD_RIGHTSHIFT) {
         return ZMK_EV_EVENT_BUBBLE;
     }
 
