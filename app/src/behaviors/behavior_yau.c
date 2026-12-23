@@ -141,7 +141,9 @@ static int yau_listener(const zmk_event_t *eh) {
     }
 
     /* Shift alone is harmless for romaji; Ctrl/Alt/GUI commands flush it. */
-    if (((ev->implicit_modifiers | ev->explicit_modifiers) & (uint8_t)~(MOD_LSFT | MOD_RSFT)) != 0) {
+    zmk_mod_flags_t active_modifiers = zmk_hid_get_explicit_mods();
+    if (((ev->implicit_modifiers | ev->explicit_modifiers | active_modifiers) &
+         (uint8_t)~(MOD_LSFT | MOD_RSFT)) != 0) {
         emit_pending_prefix(ev->timestamp);
         return ZMK_EV_EVENT_BUBBLE;
     }
