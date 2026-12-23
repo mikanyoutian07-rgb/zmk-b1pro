@@ -374,6 +374,11 @@ void set_zmk_keymap(uint8_t layer,uint8_t row ,uint8_t column ,uint16_t keycode)
             binding.param2 =RET;
             break;
 
+        case QK_PROGRAMMABLE_BUTTON_1 ... QK_PROGRAMMABLE_BUTTON_14:
+            binding.behavior_dev = "YAU";
+            binding.param1 = 10 + (keycode - QK_PROGRAMMABLE_BUTTON_1);
+            break;
+
         case QK_KB ... QK_KB_MAX:
             switch(keycode)
             {
@@ -707,6 +712,12 @@ void generate_via_keymaps(void)
                             case OUT_BAT:
                                 gen_via_keymaps[layer][row][column] =UC_BATINFO;
                                 break;
+                        }
+                    }
+                    else if(memcmp(behavior_dev,"YAU",3)==0) {
+                        if (binding->param1 >= 10 && binding->param1 <= 23) {
+                            gen_via_keymaps[layer][row][column] =
+                                QK_PROGRAMMABLE_BUTTON_1 + (binding->param1 - 10);
                         }
                     }
                     else {

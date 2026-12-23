@@ -621,8 +621,8 @@ void via_init(void) {
      * map once so the compiled Layer 6 bindings become active.
      *
      * Do not change QMK_BUILDDATE or reset the VIA EEPROM: that would also
-     * clear Launcher macro data. The migration marker is stored separately,
-     * and macro data plus all other saved layers remain untouched.
+     * clear Launcher macro data. The migration marker is stored separately; this diagnostic migration
+     * does not reset Launcher macro data.
      */
     uint8_t layer6_migration_done = 0;
     int migration_rc = load_immediate_value("via_ee/k6_migration_done",
@@ -645,6 +645,39 @@ void via_init(void) {
         }
     } else if (migration_rc != 0) {
         LOG_ERR("Layer 6 migration marker read failed: %d", migration_rc);
+    }
+
+    /*
+     * One-time Yau consonant-key migration. The previous diagnostic firmware
+     * and early Yau builds stored ordinary keycodes in Layers 6/7. Clear only
+     * those two saved layer maps so the new consonant bindings are loaded.
+     * Launcher macro data and every other layer remain untouched.
+     */
+    uint8_t yau_migration_done = 0;
+    int yau_migration_rc = load_immediate_value("via_ee/yau_consonant_v1_done",
+                                                &yau_migration_done,
+                                                sizeof(yau_migration_done));
+    if (yau_migration_rc == -ENOENT) {
+        int delete_layer6_rc = settings_delete("via_ee/keymaps/6");
+        int delete_layer7_rc = settings_delete("via_ee/keymaps/7");
+        bool layer6_ok = (delete_layer6_rc == 0 || delete_layer6_rc == -ENOENT);
+        bool layer7_ok = (delete_layer7_rc == 0 || delete_layer7_rc == -ENOENT);
+        if (layer6_ok && layer7_ok) {
+            yau_migration_done = 1;
+            int save_yau_rc = settings_save_one("via_ee/yau_consonant_v1_done",
+                                                &yau_migration_done,
+                                                sizeof(yau_migration_done));
+            if (save_yau_rc) {
+                LOG_ERR("Yau keymap migration marker save failed: %d", save_yau_rc);
+            } else {
+                LOG_INF("Yau migration: saved Layer 6/7 keymaps cleared; macros preserved.");
+            }
+        } else {
+            LOG_ERR("Yau migration could not clear saved layers (L6=%d, L7=%d)",
+                    delete_layer6_rc, delete_layer7_rc);
+        }
+    } else if (yau_migration_rc != 0) {
+        LOG_ERR("Yau migration marker read failed: %d", yau_migration_rc);
     }
 
     via_ee_read_all();
