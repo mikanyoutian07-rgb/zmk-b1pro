@@ -16,6 +16,7 @@
 #include <dt-bindings/zmk/hid_usage_pages.h>
 #include <zmk/behavior.h>
 #include <zmk/event_manager.h>
+#include <zmk/hid.h>
 #include <zmk/events/keycode_state_changed.h>
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
@@ -63,12 +64,15 @@ static void emit_char(char c, int64_t timestamp) {
     if (!code) {
         return;
     }
+    /* Ensure roman letters stay lowercase even if Shift is held by a macro. */
+    zmk_hid_masked_modifiers_set(MOD_LSFT | MOD_RSFT);
     ZMK_EVENT_RAISE_AFTER(
         zmk_keycode_state_changed_from_encoded(code, true, timestamp), yau_listener);
     k_msleep(5);
     ZMK_EVENT_RAISE_AFTER(
         zmk_keycode_state_changed_from_encoded(code, false, timestamp), yau_listener);
     k_msleep(5);
+    zmk_hid_masked_modifiers_clear();
 }
 
 static void emit_pending_prefix(int64_t timestamp) {
