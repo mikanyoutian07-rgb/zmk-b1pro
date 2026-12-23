@@ -59,19 +59,25 @@ static uint32_t ascii_keycode(char c) {
  * Re-raise generated letters after this listener. This lets the normal HID
  * listener handle them without recursively feeding them back into Yau.
  */
-static void emit_char(char c, int64_t timestamp) {
+static void emit_char_raw(char c, int64_t timestamp) {
     uint32_t code = ascii_keycode(c);
     if (!code) {
         return;
     }
-    /* Ensure roman letters stay lowercase even if Shift is held by a macro. */
-    zmk_hid_masked_modifiers_set(MOD_LSFT | MOD_RSFT);
     ZMK_EVENT_RAISE_AFTER(
         zmk_keycode_state_changed_from_encoded(code, true, timestamp), yau_listener);
     k_msleep(5);
     ZMK_EVENT_RAISE_AFTER(
         zmk_keycode_state_changed_from_encoded(code, false, timestamp), yau_listener);
     k_msleep(5);
+}
+
+static void emit_text(const char *text, int64_t timestamp) {
+    /* Keep the whole romaji sequence lowercase even if Shift is held by a macro. */
+    zmk_hid_masked_modifiers_set(MOD_LSFT | MOD_RSFT);
+    for (const char *p = text; *p; p++) {
+        emit_char_raw(*p, timestamp);
+    }
     zmk_hid_masked_modifiers_clear();
 }
 
@@ -79,10 +85,8 @@ static void emit_pending_prefix(int64_t timestamp) {
     if (pending_row < 0) {
         return;
     }
-    emit_char(row_prefix[pending_row], timestamp);
-    if (pending_yoon) {
-        emit_char('y', timestamp);
-    }
+    char text[3] = {row_prefix[pending_row], pending_yoon ? 'y' : '\0', '\0'};
+    emit_text(text, timestamp);
     pending_row = -1;
     pending_yoon = false;
 }
@@ -144,11 +148,9 @@ static int yau_listener(const zmk_event_t *eh) {
 
     char vowel = vowel_for_keycode(code);
     if (vowel) {
-        emit_char(row_prefix[pending_row], ev->timestamp);
-        if (pending_yoon) {
-            emit_char('y', ev->timestamp);
-        }
-        emit_char(vowel, ev->timestamp);
+        char text[4] = {row_prefix[pending_row], pending_yoon ? 'y' : vowel,
+                        pending_yoon ? vowel : '\0', '\0'};
+        emit_text(text, ev->timestamp);
         pending_row = -1;
         pending_yoon = false;
         swallowed_release[code] = true;
