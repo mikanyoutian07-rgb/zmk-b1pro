@@ -85,11 +85,11 @@ static void emit_pending_prefix(int64_t timestamp) {
 
 static char vowel_for_keycode(uint32_t keycode) {
     switch (keycode) {
-    case A: return 'a';
-    case I: return 'i';
-    case U: return 'u';
-    case E: return 'e';
-    case O: return 'o';
+    case HID_USAGE_KEY_KEYBOARD_A: return 'a';
+    case HID_USAGE_KEY_KEYBOARD_I: return 'i';
+    case HID_USAGE_KEY_KEYBOARD_U: return 'u';
+    case HID_USAGE_KEY_KEYBOARD_E: return 'e';
+    case HID_USAGE_KEY_KEYBOARD_O: return 'o';
     default: return 0;
     }
 }
@@ -127,7 +127,8 @@ static int yau_listener(const zmk_event_t *eh) {
      * Shift-up events. Keep the pending consonant through those events so a
      * macro with content "YO" can still produce "kyo".
      */
-    if (code == LSHFT || code == RSHFT) {
+    if (code == HID_USAGE_KEY_KEYBOARD_LEFT_SHIFT ||
+        code == HID_USAGE_KEY_KEYBOARD_RIGHT_SHIFT) {
         return ZMK_EV_EVENT_BUBBLE;
     }
 
@@ -151,7 +152,7 @@ static int yau_listener(const zmk_event_t *eh) {
     }
 
     /* Y followed by a vowel forms a yoon sequence, e.g. K + Launcher macro YO = kyo. */
-    if (code == Y) {
+    if (code == HID_USAGE_KEY_KEYBOARD_Y) {
         pending_yoon = true;
         swallowed_release[code] = true;
         return ZMK_EV_EVENT_HANDLED;
