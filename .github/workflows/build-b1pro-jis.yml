@@ -12,6 +12,8 @@ on:
     paths:
       - "app/boards/shields/keychron/b1/jis/**"
       - "app/src/behaviors/behavior_yau.c"
+      - "app/src/launcher/map_keycode.c"
+      - "app/src/launcher/launcher.c"
       - "app/dts/bindings/behaviors/zmk,behavior-yau.yaml"
       - "app/CMakeLists.txt"
       - ".github/workflows/build-b1pro-jis.yml"
@@ -74,7 +76,7 @@ jobs:
       - name: Upload firmware and diagnostics
         uses: actions/upload-artifact@v4
         with:
-          name: B1-Pro-JIS-K-only
+          name: B1-Pro-JIS-Yau-Consonant-v1
           path: |
             build/zephyr/zmk.uf2
             build/zephyr/zmk.hex
