@@ -621,8 +621,8 @@ void via_init(void) {
      * map once so the compiled Layer 6 bindings become active.
      *
      * Do not change QMK_BUILDDATE or reset the VIA EEPROM: that would also
-     * clear Launcher macro data. The migration marker is stored separately,
-     * and macro data plus all other saved layers remain untouched.
+     * clear Launcher macro data. The migration marker is stored separately; this diagnostic migration
+     * does not reset Launcher macro data.
      */
     uint8_t layer6_migration_done = 0;
     int migration_rc = load_immediate_value("via_ee/k6_migration_done",
