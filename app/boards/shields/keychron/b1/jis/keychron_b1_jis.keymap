@@ -282,9 +282,9 @@
             bindings = <
                 &kp ESC &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp F12 &kp DEL
                 &kp BSPC &kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp DOT &kp EQUAL &kp INT3 &kp BSPC
-                &kp TAB &kp MINUS &MA 6 &kp U &MA 5 &MA 7 &yau 22 &yau 20 &yau 10 &yau 17 &yau 18 &kp DOT &kp LBKT
-                &kp CAPS &kp A &kp I &kp E &kp O &MA 8 &yau 19 &yau 11 &yau 12 &yau 13 &MA 9 &kp COMMA &kp RBKT &kp RET
-                &mt LSHFT LANG1 &MA 0 &MA 1 &MA 2 &MA 3 &MA 4 &yau 21 &yau 14 &yau 15 &yau 16 &yau 23 &kp INT1 &mt RSHFT LANG2
+                &kp TAB &kp MINUS &MA 6 &kp U &MA 5 &MA 7 &none &none &yau 10 &none &none &kp DOT &kp LBKT
+                &kp CAPS &kp A &kp I &kp E &kp O &MA 8 &none &none &none &none &MA 9 &kp COMMA &kp RBKT &kp RET
+                &mt LSHFT LANG1 &MA 0 &MA 1 &MA 2 &MA 3 &MA 4 &none &none &none &none &none &kp INT1 &mt RSHFT LANG2
                 &kp LALT &kp LGUI &lt 3 F2 &lt 2 ENTER &space_layer 7 SPACE &lt 2 BACKSPACE &lt 3 TAB &kp RGUI &kp LEFT &kp UP &kp DOWN &mt RALT RIGHT
                 &mo 2 &out OUT_BLE &out OUT_24G &out OUT_CHG &out OUT_CHGD
             >;
