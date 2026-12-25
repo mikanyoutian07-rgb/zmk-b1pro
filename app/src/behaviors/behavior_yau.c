@@ -181,11 +181,27 @@ static int on_yau_pressed(struct zmk_behavior_binding *binding,
         return 0;
     }
 
+    int new_row = (int)(code - 10);
+
     if (pending_row >= 0) {
+        if (pending_row == new_row) {
+            /*
+             * Repeating the same consonant creates the user's requested
+             * "ka + pending k" sequence: K, K, I -> kaki.
+             * Emit the first consonant with "a", then keep the second K
+             * pending so the following vowel completes it.
+             */
+            char repeated[3] = {row_prefix[pending_row], 'a', '\0'};
+            emit_text(repeated, event.timestamp);
+            pending_row = new_row;
+            pending_yoon = false;
+            return 0;
+        }
+
         emit_pending_prefix(event.timestamp);
     }
 
-    pending_row = (int)(code - 10);
+    pending_row = new_row;
     pending_yoon = false;
     return 0;
 }
