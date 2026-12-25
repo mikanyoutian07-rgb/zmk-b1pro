@@ -680,6 +680,37 @@ void via_init(void) {
         LOG_ERR("Yau migration marker read failed: %d", yau_migration_rc);
     }
 
+    /*
+     * One-time K-repeat diagnostic migration. The previous Yau firmware may
+     * have a saved Launcher Layer 6 map that overrides this test keymap.
+     * Clear only Layer 6 once; preserve Layer 7, all other layers and macros.
+     */
+    uint8_t k_repeat_test_done = 0;
+    int k_repeat_migration_rc = load_immediate_value("via_ee/k_repeat_test_done",
+                                                      &k_repeat_test_done,
+                                                      sizeof(k_repeat_test_done));
+    if (k_repeat_migration_rc == -ENOENT) {
+        int delete_k_repeat_layer6_rc = settings_delete("via_ee/keymaps/6");
+        if (delete_k_repeat_layer6_rc == 0 || delete_k_repeat_layer6_rc == -ENOENT) {
+            k_repeat_test_done = 1;
+            int save_k_repeat_rc = settings_save_one("via_ee/k_repeat_test_done",
+                                                     &k_repeat_test_done,
+                                                     sizeof(k_repeat_test_done));
+            if (save_k_repeat_rc) {
+                LOG_ERR("K-repeat Layer 6 migration marker save failed: %d",
+                        save_k_repeat_rc);
+            } else {
+                LOG_INF("K-repeat test: saved Layer 6 map cleared once; macros preserved.");
+            }
+        } else {
+            LOG_ERR("K-repeat test could not clear saved Layer 6 map: %d",
+                    delete_k_repeat_layer6_rc);
+        }
+    } else if (k_repeat_migration_rc != 0) {
+        LOG_ERR("K-repeat Layer 6 migration marker read failed: %d",
+                k_repeat_migration_rc);
+    }
+
     via_ee_read_all();
 }
 
